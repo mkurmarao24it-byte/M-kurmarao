@@ -1,0 +1,643 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- BASIC META INFORMATION -->
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Professional responsive website">
+
+    <meta name="author" content="My Website">
+
+    <title>My Professional Website</title>
+
+
+    <!-- INTERNAL CSS -->
+    <style>
+
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        #menuBtn {
+            display: none;
+            background: transparent;
+            font-size: 25px;
+            padding: 5px;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 450px;
+            background: linear-gradient(
+                120deg,
+                #1d4ed8,
+                #0ea5e9
+            );
+
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 19px;
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 28px;
+            background: white;
+            color: #1d4ed8;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #e0f2fe;
+        }
+
+        /* COMMON SECTION */
+
+        section {
+            padding: 70px 7%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 32px;
+            color: #1d4ed8;
+            margin-bottom: 25px;
+        }
+
+        /* ABOUT */
+
+        .about p {
+            max-width: 800px;
+            margin: auto;
+            font-size: 17px;
+        }
+
+        /* SERVICES */
+
+        .services-container {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            color: #1d4ed8;
+            margin-bottom: 12px;
+        }
+
+        /* CONTACT */
+
+        .contact {
+            background: #eaf1ff;
+        }
+
+        .contact-form {
+            max-width: 550px;
+            margin: auto;
+            text-align: left;
+        }
+
+        .contact-form label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 13px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        .contact-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            background: #1d4ed8;
+            color: white;
+            margin-top: 20px;
+        }
+
+        .contact-form button:hover {
+            background: #172554;
+        }
+
+        #formMessage {
+            margin-top: 15px;
+            color: #166534;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 768px) {
+
+            header {
+                flex-wrap: wrap;
+            }
+
+            #menuBtn {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                gap: 15px;
+                padding-top: 20px;
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            section {
+                padding: 45px 6%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+            MyWebsite
+        </div>
+
+        <button id="menuBtn"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <nav id="navigation">
+
+            <a href="#home">Home</a>
+
+            <a href="#about">About</a>
+
+            <a href="#services">Services</a>
+
+            <a href="#contact">Contact</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+
+        <!-- HOME SECTION -->
+
+        <section class="hero" id="home">
+
+            <h1>Welcome to My Website</h1>
+
+            <p>
+                We provide professional solutions,
+                quality services and modern technology
+                for your business.
+            </p>
+
+            <a href="#about" class="btn">
+                Explore More
+            </a>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+
+        <section class="about" id="about">
+
+            <h2 class="section-title">
+                About Us
+            </h2>
+
+            <p>
+                Welcome to our official website.
+                We are committed to delivering
+                professional services and excellent
+                customer satisfaction.
+
+                Our goal is to provide reliable,
+                affordable and innovative solutions
+                to our customers.
+            </p>
+
+        </section>
+
+
+        <!-- SERVICES SECTION -->
+
+        <section id="services">
+
+            <h2 class="section-title">
+                Our Services
+            </h2>
+
+            <div class="services-container">
+
+
+                <div class="service-card">
+
+                    <h3>Web Design</h3>
+
+                    <p>
+                        Professional and responsive
+                        website design services.
+                    </p>
+
+                </div>
+
+
+                <div class="service-card">
+
+                    <h3>Web Development</h3>
+
+                    <p>
+                        Modern websites using
+                        HTML, CSS and JavaScript.
+                    </p>
+
+                </div>
+
+
+                <div class="service-card">
+
+                    <h3>Digital Services</h3>
+
+                    <p>
+                        Digital solutions for
+                        businesses and individuals.
+                    </p>
+
+                </div>
+
+
+                <div class="service-card">
+
+                    <h3>Technical Support</h3>
+
+                    <p>
+                        Reliable technical
+                        assistance and support.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT SECTION -->
+
+        <section class="contact" id="contact">
+
+            <h2 class="section-title">
+                Contact Us
+            </h2>
+
+            <form class="contact-form"
+                  id="contactForm">
+
+                <label for="name">
+                    Your Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your name"
+                    required
+                    maxlength="100"
+                >
+
+
+                <label for="email">
+                    Your Email
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                    maxlength="150"
+                >
+
+
+                <label for="subject">
+                    Subject
+                </label>
+
+                <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    placeholder="Enter subject"
+                    required
+                    maxlength="150"
+                >
+
+
+                <label for="message">
+                    Your Message
+                </label>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    placeholder="Write your message"
+                    required
+                    maxlength="2000"
+                ></textarea>
+
+
+                <button type="submit" class="btn">
+                    Submit Message
+                </button>
+
+                <p id="formMessage"
+                   role="status"
+                   aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            Copyright &copy; 2026 MyWebsite.
+            All Rights Reserved.
+        </p>
+
+        <p>
+            Email: info@example.com
+        </p>
+
+    </footer>
+
+
+    <!-- INTERNAL JAVASCRIPT -->
+
+    <script>
+
+        // MOBILE MENU
+
+        const menuBtn =
+            document.getElementById("menuBtn");
+
+        const navigation =
+            document.getElementById("navigation");
+
+
+        menuBtn.addEventListener("click", function() {
+
+            navigation.classList.toggle("active");
+
+            const isOpen =
+                navigation.classList.contains("active");
+
+            menuBtn.setAttribute(
+                "aria-expanded",
+                isOpen
+            );
+
+        });
+
+
+        // CLOSE MENU AFTER CLICKING A LINK
+
+        const navLinks =
+            document.querySelectorAll("nav a");
+
+        navLinks.forEach(function(link) {
+
+            link.addEventListener("click", function() {
+
+                navigation.classList.remove("active");
+
+                menuBtn.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+            });
+
+        });
+
+
+        // CONTACT FORM VALIDATION
+
+        const contactForm =
+            document.getElementById("contactForm");
+
+        const formMessage =
+            document.getElementById("formMessage");
+
+
+        contactForm.addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+                const name =
+                    document.getElementById("name")
+                    .value.trim();
+
+                const email =
+                    document.getElementById("email")
+                    .value.trim();
+
+                const subject =
+                    document.getElementById("subject")
+                    .value.trim();
+
+                const message =
+                    document.getElementById("message")
+                    .value.trim();
+
+
+                // Check empty values
+
+                if (!name || !email ||
+                    !subject || !message) {
+
+                    formMessage.textContent =
+                        "Please complete all fields.";
+
+                    return;
+
+                }
+
+
+                // Display confirmation
+
+                formMessage.textContent =
+                    "Thank you, " + name +
+                    "! Your form passed validation. " +
+                    "This demo does not send messages.";
+
+
+                // Reset form
+
+                contactForm.reset();
+
+            }
+
+        );
+
+
+        // WEBSITE LOAD MESSAGE
+
+        console.log(
+            "Website loaded successfully!"
+        );
+
+    </script>
+
+</body>
+
+</html>
